@@ -98,3 +98,21 @@
 **推荐**：power 到 **MDE 0.15–0.20★**（迟到伤害 1.73★ 的有意义一截），约 1.6k–2.9k 单、跑 2–4 个月；再小的 MDE 周期拖到半年+，不划算。
 
 **判定 & 效度（预注册）**：达预注册 MDE 且 p<0.05、护栏不破 → 上线；固定时长或序贯检验（防偷看）、SRM 校验、补偿成本硬上限。
+
+## stage 2 — 数据质量校验（pytest，24 passed）
+
+`tests/test_data_quality.py`：PK 唯一性（orders/customers/products/sellers）、参照完整性（order_items / reviews / payments → 父表）、评分 ∈ [1,5]、订单状态枚举、时间逻辑（送达 ≥ 下单、预计 ≥ 下单）**全通过**。
+
+**抓到一个真 caveat**：`review_id` **不是真主键**（814 个重复，0.8%）——某些 review 关联多订单 + 少量精确重复。已写成专门的约束测试（<2%）记录在案。**因果帧按订单 AVG 去重，stage 4 不受影响**。另有 8 个 delivered 订单缺送达时间（<0.01%），已从因果帧剔除。
+
+## stage 3 — cohort 留存（深挖 3% 复购）
+
+月度获取 cohort 的 **month-1 留存仅 ~0.2–0.4%**，与 3% 总复购自洽——marketplace 结构性低留存，留存是最大增长杠杆。（早期微 cohort 如 2016-09 仅 1 客，留存值噪声大，热力图可见但不代表趋势。）
+
+## 配送地理（看板）
+
+最差州 **AL（Alagoas）迟到率 23.9%、平均 24.5 天**，远高于全国 8.11% / 12.5 天——偏远东北州，正是 stage 5 定向干预的天然对象。
+
+## stage 6 — Streamlit 看板
+
+`app/streamlit_app.py`：KPI + 月度 GMV + 品类 GMV + 各州配送 + cohort 留存热力图 + 因果面板（读 `reports/causal_results.json`，单一真相源、不硬编码）。数据层 `src/dashboard_data.py` 纯查询、可无头单测。运行：`streamlit run app/streamlit_app.py`。

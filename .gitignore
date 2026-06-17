@@ -10,7 +10,8 @@ data/processed/
 *.duckdb
 *.duckdb.wal
 
-# os / editor
+# os / editor / tooling
 .DS_Store
 .vscode/
 .idea/
+.claude/

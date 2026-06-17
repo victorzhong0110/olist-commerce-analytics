@@ -1,0 +1,17 @@
+{
+  "naive": -1.728,
+  "att": -1.73,
+  "ci": [
+    -1.776,
+    -1.682
+  ],
+  "ipw": -1.735,
+  "ablation_no_distance": -1.747,
+  "evalue": 6.27,
+  "auc": 0.741,
+  "max_smd_after": 0.04,
+  "n": 95349,
+  "n_treated": 7611,
+  "n_control": 87738,
+  "match_rate": 1.0
+}

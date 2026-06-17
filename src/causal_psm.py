@@ -8,6 +8,7 @@ Run: python src/causal_psm.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -150,6 +151,19 @@ def main() -> int:
     worst = bal["abs_after"].max()
     print(f"max |SMD| after matching: {worst:.3f} "
           f"({'OK < 0.1' if worst < 0.1 else 'WARN >= 0.1'})")
+
+    (ROOT / "reports" / "causal_results.json").write_text(json.dumps({
+        "naive": round(float(naive), 3),
+        "att": round(att, 3),
+        "ci": [round(lo, 3), round(hi, 3)],
+        "ipw": round(ipw, 3),
+        "ablation_no_distance": round(res_nd["att"], 3),
+        "evalue": round(evalue, 2),
+        "auc": round(res["auc"], 3),
+        "max_smd_after": round(float(worst), 3),
+        "n": int(len(df)), "n_treated": n_t, "n_control": n_c,
+        "match_rate": round(res["match_rate"], 3),
+    }, indent=2))
     return 0
 
 
