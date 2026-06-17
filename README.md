@@ -6,6 +6,8 @@
 
 数据集：[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)（2016–2018，约 10 万订单，9 张表）。
 
+![看板总览：KPI、月度 GMV、品类、各州配送、cohort 留存、因果面板](docs/dashboard.png)
+
 ---
 
 ## 这个仓库在回答什么
